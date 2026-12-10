@@ -1,6 +1,15 @@
+<!DOCTYPE html>
 <html>
     <head>
         <title>Demo Service Provider Resource</title>
+        <meta charset="utf-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+        <script type="importmap">
+            {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
+        </script>
+        </script>
         <style>
             * {
                 font-family: 'Barlow', sans-serif;
@@ -20,8 +29,11 @@
             <p>If you are experiencing a medical emergency or require immediate assistance please call 911 or 211.</p>
         </div>
         <div id="mapTab" class="tabcontent" style="display:none;">
-            <h3>There will be a map here!</h3>
-            <p>You will be able to put in an address and see which agency funded service providers serve your community.</p>
+            <div id="mapText">
+                <h3>Check out this map!</h3>
+                <p>You will be able to put in an address and see which agency funded service providers serve your community.</p>
+            </div>
+            <div id="map" style="height: 800px"></div>
         </div>
         <div id="questionsTab" class="tabcontent" style="display:none;">
             <h3>This will be a place for FAQs and potentially contact info.</h3>
@@ -43,5 +55,14 @@
 
             document.getElementById("defaultOpen").click();
         </script>
+        <script type="module">
+            import {LeafletMap, TileLayer} from 'leaflet';
+            const map = new LeafletMap('map').setView([41.8818, -87.6232], 13);
+
+            new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+        </script> 
     </body>
 </html>
