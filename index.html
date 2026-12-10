@@ -1,0 +1,45 @@
+<html>
+    <head>
+        <title>Demo Service Provider Resource</title>
+        <style>
+
+        </style>
+    </head>
+    <body>
+        <h1>Justice Advisory Council Funded Services</h1>
+        <div class="tab">
+            <button class="tablinks" onclick="openTab(event, 'home')">Home</button>
+            <button class="tablinks" onclick="openTab(event, 'map')">Map</button>
+            <button class="tablinks" onclick="openTab(event, 'questions')">Questions?</button>
+        </div>
+        <div id="homeTab" class="tabcontent">
+            <h3>Welcome!</h3>
+            <p>The purpose of this website is to highlight the work being done by Justice Advisory Council grantees, both past and present.</p>
+            <p>If you are experiencing a medical emergency or require immediate assistance please call 911 or 211.</p>
+        </div>
+        <div id="mapTab" class="tabcontent" style="display:none;">
+            <h3>There will be a map here!</h3>
+            <p>You will be able to put in an address and see which JAC funded service providers serve your community.</p>
+        </div>
+        <div id="questionsTab" class="tabcontent" style="display:none;">
+            <h3>This will be a place for FAQs and potentially contact info.</h3>
+        </div>
+        <script>
+            function openTab(evt, tabName) {
+                var i, tabcontent, tablinks;
+                tabcontent = document.getElementsByClassName("tabcontent");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].style.display = "none";
+                }
+                tablinks = document.getElementsByClassName("tablinks");
+                for (i = 0; i < tablinks.length; i++) {
+                    tablinks[i].className = tablinks[i].className.replace(" active", "");
+                }
+                document.getElementById(tabName + "Tab").style.display = "block";
+                evt.currentTarget.classList.add("active");
+            }
+
+            document.getElementById("defaultOpen").click();
+        </script>
+    </body>
+</html>
