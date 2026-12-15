@@ -6,6 +6,7 @@
 	    <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"/>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-ajax/2.1.0/leaflet.ajax.min.js"></script>
         <script type="importmap">
             {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
         </script>
@@ -14,13 +15,41 @@
             * {
                 font-family: 'Barlow', sans-serif;
             }
+
+            .column {
+                float: left;
+                width: 33.33%;
+                height: 82%;
+                padding: 10px;
+                box-sizing: border-box;
+                font-size: 15px;
+            }
+
+            #map {
+                float: left;
+                width: 33.33%; 
+                height: 82%;
+            }
+
+                /* Clear floats after the columns */
+                .row:after {
+                content: "";
+                display: table;
+                clear: both;
+            }
+
+            @media screen and (max-width: 600px) {
+                .column {
+                    width: 100%;
+                }
+            }
         </style>
     </head>
     <body>
         <h1>[Agency] Funded Services</h1>
         <div class="tab">
             <button class="tablinks" onclick="openTab(event, 'home')">Home</button>
-            <button class="tablinks" onclick="openTab(event, 'map')">Map</button>
+            <button class="tablinks" onclick="openTab(event, 'map')">Grantee Search by Geography</button>
             <button class="tablinks" onclick="openTab(event, 'questions')">Questions?</button>
         </div>
         <div id="homeTab" class="tabcontent">
@@ -29,11 +58,21 @@
             <p>If you are experiencing a medical emergency or require immediate assistance please call 911 or 211.</p>
         </div>
         <div id="mapTab" class="tabcontent" style="display:none;">
-            <div id="mapText">
+            <div id="mapHeader">
                 <h3>Check out this map!</h3>
-                <p>You will be able to put in an address and see which [agency] funded service providers serve your community.</p>
+                <p>Search for current and former [agency] grantees in your area:</p>
             </div>
-            <div id="map" style="height: 800px"></div>
+            <div id="mapBody">
+                <div id="areaSearch" style="background-color:#16c960" class="column">
+                    <p>there will be a select bar here with all the community areas and municipalities in cook county</p>
+                </div>
+                <div id="areaSearch" style="background-color:#c21d1d" class="column">
+                    <p>there will be a select bar here with all the zip codes in cook county</p>
+                </div>
+                <div id="map">
+                    <p>Map of Grantees</p>
+                </div>
+            </div>
         </div>
         <div id="questionsTab" class="tabcontent" style="display:none;">
             <h3>This will be a place for FAQs and potentially contact info.</h3>
