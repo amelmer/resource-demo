@@ -27,6 +27,8 @@
 
             body {
                 background-color: #0D4D96;
+                margin: 0;
+                padding: 0;
             }
 
             #header {
@@ -34,6 +36,9 @@
                 background-color: #0D4D96;
                 color:white;
                 height: 5dvh;
+                padding-top: 0dvh;
+                padding-bottom: 1dvh;
+                padding-left: 1dvh;
             }
 
             .tab {
@@ -72,6 +77,7 @@
 
             .overviewText {
                 height: 10dvh;
+                padding-left: 1dvh;
             }
 
             .column {
@@ -117,9 +123,11 @@
             <button class="tablinks" onclick="openTab(event, 'questions')">Questions?</button>
         </div>
         <div id="homeTab" class="tabContent">
-            <h3>Welcome!</h3>
-            <p>The purpose of this website is to highlight the work being done by [agency] grantees, both past and present.</p>
-            <p>If you are experiencing a medical emergency or require immediate assistance please call 911 or 211.</p>
+            <div class="overviewText">
+                <h3>Welcome!</h3>
+                <p>The purpose of this website is to highlight the work being done by [agency] grantees, both past and present.</p>
+                <p>If you are experiencing a medical emergency or require immediate assistance please call 911 or 211.</p>
+            </div>
         </div>
         <div id="mapTab" class="tabContent" style="display:none;">
             <div id="mapHeader" class="overviewText">
@@ -561,7 +569,9 @@
             </div>
         </div>
         <div id="questionsTab" class="tabContent" style="display:none;">
-            <h3>This will be a place for FAQs and potentially contact info.</h3>
+            <div class="overviewText">
+                <h3>This will be a place for FAQs and potentially contact info.</h3>
+            </div> 
         </div>
         <script>
             function openTab(evt, tabName) {
