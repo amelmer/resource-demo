@@ -10,16 +10,75 @@
         <script type="importmap">
             {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
         </script>
+        <script>
+            $(document).ready(function() {
+                    $('select').selectize({
+                        sortField: 'text'
+                });
+            });
         </script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/js/standalone/selectize.min.js" integrity="sha256-+C0A5Ilqmu4QcSPxrlGpaZxJ04VjsRjKu+G82kl5UJk=" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.bootstrap3.min.css" integrity="sha256-ze/OEYGcFbPRmvCnrSeKbRTtjG4vGLHXgOqsyLFTRjg=" crossorigin="anonymous" />
         <style>
             * {
                 font-family: 'Barlow', sans-serif;
             }
 
+            body {
+                background-color: #0D4D96;
+            }
+
+            #header {
+                width: 100%;
+                background-color: #0D4D96;
+                color:white;
+                height: 5dvh;
+            }
+
+            .tab {
+                overflow: hidden;
+                background-color: #FFDD55;
+                height: 5dvh;
+            }
+
+            .tab button {
+                background-color: inherit;
+                float: left;
+                border: none;
+                outline: none;
+                cursor: pointer;
+                padding: 14px 20px;
+                font-size: 17px;
+                font-weight: bold;
+                width:33.33%;
+                color:black;
+                height: 5dvh;
+            }
+
+            .tab button:hover {
+                background-color: #59C5D1;
+                color:black;
+            }
+
+            .tab button.active {
+                background-color: #00A5B8 !important;
+                color:black;
+            }
+
+            .tabContent {
+                background-color:white;
+                height: 85dvh;
+            }
+
+            .overviewText {
+                height: 10dvh;
+            }
+
             .column {
                 float: left;
                 width: 33.33%;
-                height: 80dvh;
+                height: 75dvh;
                 padding: 10px;
                 box-sizing: border-box;
                 font-size: 15px;
@@ -28,11 +87,11 @@
             #map {
                 float: left;
                 width: 33.33%; 
-                height: 80dvh;
+                height: 75dvh;
             }
 
                 /* Clear floats after the columns */
-                .row:after {
+            .row:after {
                 content: "";
                 display: table;
                 clear: both;
@@ -50,41 +109,465 @@
         </style>
     </head>
     <body>
-        <h1>[Agency] Funded Services</h1>
+        <div id="header">
+            <h1>[Agency] Funded Services</h1>
+        </div>
         <div class="tab">
-            <button class="tablinks" onclick="openTab(event, 'home')">Home</button>
+            <button class="tablinks" onclick="openTab(event, 'home')" id="defaultOpen">Home</button>
             <button class="tablinks" onclick="openTab(event, 'map')">Grantee Search by Geography</button>
             <button class="tablinks" onclick="openTab(event, 'questions')">Questions?</button>
         </div>
-        <div id="homeTab" class="tabcontent">
+        <div id="homeTab" class="tabContent">
             <h3>Welcome!</h3>
             <p>The purpose of this website is to highlight the work being done by [agency] grantees, both past and present.</p>
             <p>If you are experiencing a medical emergency or require immediate assistance please call 911 or 211.</p>
         </div>
-        <div id="mapTab" class="tabcontent" style="display:none;">
-            <div id="mapHeader">
+        <div id="mapTab" class="tabContent" style="display:none;">
+            <div id="mapHeader" class="overviewText">
                 <h3>Check out this map!</h3>
                 <p>Search for current and former [agency] grantees in your area:</p>
             </div>
             <div id="mapBody">
-                <div id="areaSearch" style="background-color:#16c960" class="column">
-                    <p>there will be a select bar here with all the community areas and municipalities in cook county</p>
+                <div id="areaSearch" style="background-color:#00A5B8" class="column">
+                    <p>Select the Chicago Community Area or Suburban Municipality that you are interested in:</p>
+                    <select id="neighborhoodSelect">
+                        <option value="ALBANY PARK">Albany Park</option>
+                        <option value="ALSIP">Alsip</option>
+                        <option value="ARCHER HEIGHTS">Archer Heights</option>
+                        <option value="ARLINGTON HEIGHTS">Arlington Heights</option>
+                        <option value="ARMOUR SQUARE">Armour Square</option>
+                        <option value="ASHBURN">Ashburn</option>
+                        <option value="AUBURN GRESHAM">Auburn Gresham</option>
+                        <option value="AUSTIN">Austin</option>
+                        <option value="AVALON PARK">Avalon Park</option>
+                        <option value="AVONDALE">Avondale</option>
+                        <option value="BARRINGTON">Barrington</option>
+                        <option value="BARRINGTON HILLS">Barrington Hills</option>
+                        <option value="BARRINGTON TWP">Barrington Township</option>
+                        <option value="BARTLETT">Bartlett</option>
+                        <option value="BEDFORD PARK">Bedford Park</option>
+                        <option value="BELLWOOD">Bellwood</option>
+                        <option value="BELMONT CRAGIN">Belmont Cragin</option>
+                        <option value="BENSENVILLE">Bensenville</option>
+                        <option value="BERKELEY">Berkeley</option>
+                        <option value="BERWYN">Berwyn</option>
+                        <option value="BEVERLY">Beverly</option>
+                        <option value="BLOOM TWP">Bloom Township</option>
+                        <option value="BLUE ISLAND">Blue Island</option>
+                        <option value="BREMEN TWP">Bremen Township</option>
+                        <option value="BRIDGEPORT">Bridgeport</option>
+                        <option value="BRIDGEVIEW">Bridgeview</option>
+                        <option value="BRIGHTON PARK">Brighton Park</option>
+                        <option value="BROADVIEW">Broadview</option>
+                        <option value="BROOKFIELD">Brookfield</option>
+                        <option value="BUFFALO GROVE">Buffalo Grove</option>
+                        <option value="BURBANK">Burbank</option>
+                        <option value="BURNHAM">Burnham</option>
+                        <option value="BURNSIDE">Burnside</option>
+                        <option value="BURR RIDGE">Burr Ridge</option>
+                        <option value="CALUMET CITY">Calumet City</option>
+                        <option value="CALUMET HEIGHTS">Calumet Heights</option>
+                        <option value="CALUMET PARK">Calumet Park</option>
+                        <option value="CALUMET TWP">Calumet Township</option>
+                        <option value="CHATHAM">Chatham</option>
+                        <option value="CHICAGO HEIGHTS">Chicago Heights</option>
+                        <option value="CHIAGO LAWN">Chicago Lawn</option>
+                        <option value="CHICAGO RIDGE">Chicago Ridge</option>
+                        <option value="CICERO">Cicero</option>
+                        <option value="CLEARING">Clearing</option>
+                        <option value="COUNTRY CLUB HILLS">Country Club Hills</option>
+                        <option value="COUNTRYSIDE">Countryside</option>
+                        <option value="CRESTWOOD">Crestwood</option>
+                        <option value="CRETE">Crete</option>
+                        <option value="DEER PARK">Deer Park</option>
+                        <option value="DEERFIELD">Deerfield</option>
+                        <option value="DES PLAINES">Des Plaines</option>
+                        <option value="DIXMOOR">Dixmoor</option>
+                        <option value="DOLTON">Dolton</option>
+                        <option value="DOUGLAS">Douglas</option>
+                        <option value="DUNNING">Dunning</option>
+                        <option value="EAST DUNDEE">East Dundee</option>
+                        <option value="EAST GARFIELD PARK">East Garfield Park</option>
+                        <option value="EAST HAZEL CREST">East Hazel Crest</option>
+                        <option value="EAST SIDE">East Side</option>
+                        <option value="EDGEWATER">Edgewater</option>
+                        <option value="EDISON PARK">Edison Park</option>
+                        <option value="ELGIN">Elgin</option>
+                        <option value="ELK GROVE TWP">Elk Grove Township</option>
+                        <option value="ELK GROVE VILLAGE">Elk Grove Village</option>
+                        <option value="ELMHURST">Elmhurst</option>
+                        <option value="ELMWOOD PARK">Elmwood Park</option>
+                        <option value="ENGLEWOOD">Englewood</option>
+                        <option value="EVANSTON">Evanston</option>
+                        <option value="EVERGREEN PARK">Evergreen Park</option>
+                        <option value="FLOSSMOOR">Flossmoor</option>
+                        <option value="FORD HEIGHTS">Ford Heights</option>
+                        <option value="FOREST GLEN">Forest Glen</option>
+                        <option value="FOREST PARK">Forest Park</option>
+                        <option value="FOREST VIEW">Forest View</option>
+                        <option value="FRANKFORT">Frankfort</option>
+                        <option value="FRANKLIN PARK">Franklin Park</option>
+                        <option value="FULLER PARK">Fuller Park</option>
+                        <option value="GAGE PARK">Gage Park</option>
+                        <option value="GARFIELD RIDGE">Garfield Ridge</option>
+                        <option value="GLENCOE">Glencoe</option>
+                        <option value="GLENVIEW">Glenview</option>
+                        <option value="GLENWOOD">Glenwood</option>
+                        <option value="GOLF">Golf</option>
+                        <option value="GRAND BOULEVARD">Grand Boulevard</option>
+                        <option value="GREATER GRAND CROSSING">Greater Grand Crossing</option>
+                        <option value="HANOVER PARK">Hanover Park</option>
+                        <option value="HANOVER TWP">Hanover Township</option>
+                        <option value="HARVEY">Harvey</option>
+                        <option value="HARWOOD HEIGHTS">Harwood Heights</option>
+                        <option value="HAZEL CREST">Hazel Crest</option>
+                        <option value="HEGEWISCH">Hegewisch</option>
+                        <option value="HERMOSA">Hermosa</option>
+                        <option value="HICKORY HILLS">Hickory Hills</option>
+                        <option value="HIGHLAND PARK">Highland Park</option>
+                        <option value="HILLSIDE">Hillside</option>
+                        <option value="HINSDALE">Hinsdale</option>
+                        <option value="HODGKINS">Hodgkins</option>
+                        <option value="HOFFMAN ESTATES">Hoffman Estates</option>
+                        <option value="HOMER GLEN">Homer Glen</option>
+                        <option value="HOMETOWN">Hometown</option>
+                        <option value="HOMEWOOD">Homewood</option>
+                        <option value="HUMBOLDT PARK">Humboldt Park</option>
+                        <option value="HYDE PARK">Hyde Park</option>
+                        <option value="HYDE PARK TWP">Hyde Park Township</option>
+                        <option value="INDIAN HEAD PARK">Indian Head Park</option>
+                        <option value="INVERNESS">Inverness</option>
+                        <option value="IRVING PARK">Irving Park</option>
+                        <option value="JEFFERSON PARK">Jefferson Park</option>
+                        <option value="JEFFERSON TWP">Jefferson Township</option>
+                        <option value="JUSTICE">Justice</option>
+                        <option value="KENILWORTH">Kenilworth</option>
+                        <option value="KENWOOD">Kenwood</option>
+                        <option value="LA GRANGE">La Grange</option>
+                        <option value="LA GRANGE PARK">La Grange Park</option>
+                        <option value="LAKE TWP">Lake Township</option>
+                        <option value="LAKE VIEW">Lake View</option>
+                        <option value="LANSING">Lansing</option>
+                        <option value="LEMONT">Lemont</option>
+                        <option value="LEMONT TWP">Lemont Township</option>
+                        <option value="LEYDEN TWP">Leyden Township</option>
+                        <option value="LINCOLN PARK">Lincoln Park</option>
+                        <option value="LINCOLN SQUARE">Lincoln Square</option>
+                        <option value="LINCOLNWOOD">Lincolnwood</option>
+                        <option value="LOGAN SQUARE">Logan Square</option>
+                        <option value="LOOP">Loop</option>
+                        <option value="LOWER WEST SIDE">Lower West Side</option>
+                        <option value="LYNWOOD">Lynwood</option>
+                        <option value="LYONS">Lyons</option>
+                        <option value="LYONS TWP">Lyons Township</option>
+                        <option value="MAINE TWP">Maine Township</option>
+                        <option value="MARKHAM">Markham</option>
+                        <option value="MATTESON">Matteson</option>
+                        <option value="MAYWOOD">Maywood</option>
+                        <option value="MC COOK">McCook</option>
+                        <option value="MCKINLEY PARK">McKinley Park</option>
+                        <option value="MELROSE PARK">Melrose Park</option>
+                        <option value="MERRIONETTE PARK">Merrionette Park</option>
+                        <option value="MIDLOTHIAN">Midlothian</option>
+                        <option value="MONTCLARE">Montclare</option>
+                        <option value="MORGAN PARK">Morgan Park</option>
+                        <option value="MORTON GROVE">Morton Grove</option>
+                        <option value="MOUNT GREENWOOD">Mount Greenwood</option>
+                        <option value="MOUNT PROSPECT">Mount Prospect</option>
+                        <option value="NEAR NORTH SIDE">Near North Side</option>
+                        <option value="NEAR SOUTH SIDE">Near South Side</option>
+                        <option value="NEAR WEST SIDE">Near West Side</option>
+                        <option value="NEW CITY">New City</option>
+                        <option value="NEW TRIER TWP">New Trier Township</option>
+                        <option value="NILES">Niles</option>
+                        <option value="NILES TWP">Niles Township</option>
+                        <option value="NORRIDGE">Norridge</option>
+                        <option value="NORTH CENTER">North Center</option>
+                        <option value="NORTH LAWNDALE">North Lawndale</option>
+                        <option value="NORTH PARK">North Park</option>
+                        <option value="NORTH RIVERSIDE">North Riverside</option>
+                        <option value="NORTHBROOK">Northbrook</option>
+                        <option value="NORTHFIELD">Northfield</option>
+                        <option value="NORTHFIELD TWP">Northfield Township</option>
+                        <option value="NORTHLAKE">Northlake</option>
+                        <option value="NORWOOD PARK">Norwood Park</option>
+                        <option value="NORWOOD PARK TWP">Norwood Park Township</option>
+                        <option value="OAK BROOK">Oak Brook</option>
+                        <option value="OAK FOREST">Oak Forest</option>
+                        <option value="OAK LAWN">Oak Lawn</option>
+                        <option value="OAK PARK">Oak Park</option>
+                        <option value="OAKLAND">Oakland</option>
+                        <option value="OHARE">O'Hare</option>
+                        <option value="OLYMPIA FIELDS">Olympia Fields</option>
+                        <option value="ORLAND HILLS">Orland Hills</option>
+                        <option value="ORLAND PARK">Orland Park</option>
+                        <option value="ORLAND TWP">Orland Township</option>
+                        <option value="PALATINE">Palatine</option>
+                        <option value="PALATINE TWP">Palatine Township</option>
+                        <option value="PALOS HEIGHTS">Palos Heights</option>
+                        <option value="PALOS HILLS">Palos Hills</option>
+                        <option value="PALOS PARK">Palos Park</option>
+                        <option value="PALOS TWP">Palos Township</option>
+                        <option value="PARK FOREST">Park Forest</option>
+                        <option value="PARK RIDGE">Park Ridge</option>
+                        <option value="PHOENIX">Phoenix</option>
+                        <option value="PORTAGE PARK">Portage Park</option>
+                        <option value="POSEN">Posen</option>
+                        <option value="PROSPECT HEIGHTS">Prospect Heights</option>
+                        <option value="PROVISO TWP">Proviso Township</option>
+                        <option value="PULLMAN">Pullman</option>
+                        <option value="RICH TWP">Rich Township</option>
+                        <option value="RICHTON PARK">Richton Park</option>
+                        <option value="RIVER FOREST">River Forest</option>
+                        <option value="RIVER GROVE">River Grove</option>
+                        <option value="RIVERDALE">Riverdale</option>
+                        <option value="RIVERSIDE">Riverside</option>
+                        <option value="RIVERSIDE TWP">Riverside Township</option>
+                        <option value="RIVERWOODS">Riverwoods</option>
+                        <option value="ROBBINS">Robbins</option>
+                        <option value="ROGERS PARK">Rogers Park</option>
+                        <option value="ROLLING MEADOWS">Rolling Meadows</option>
+                        <option value="ROSELAND">Roseland</option>
+                        <option value="ROSELLE">Roselle</option>
+                        <option value="ROSEMONT">Rosemont</option>
+                        <option value="SAUK VILLAGE">Sauk Village</option>
+                        <option value="SCHAUMBURG">Schaumburg</option>
+                        <option value="SCHAUMBURG TWP">Schaumburg Township</option>
+                        <option value="SCHILLER PARK">Schiller Park</option>
+                        <option value="SKOKIE">Skokie</option>
+                        <option value="SOUTH BARRINGTON">South Barrington</option>
+                        <option value="SOUTH CHICAGO">South Chicago</option>
+                        <option value="SOUTH CHICAGO HEIGHTS">South Chicago Heights</option>
+                        <option value="SOUTH DEERING">South Deering</option>
+                        <option value="SOUTH HOLLAND">South Holland</option>
+                        <option value="SOUTH LAWNDALE">South Lawndale</option>
+                        <option value="SOUTH SHORE">South Shore</option>
+                        <option value="STEGER">Steger</option>
+                        <option value="STICKNEY">Stickney</option>
+                        <option value="STICKNEY TWP">Stickney Township</option>
+                        <option value="STONE PARK">Stone Park</option>
+                        <option value="STREAMWOOD">Streamwood</option>
+                        <option value="SUMMIT">Summit</option>
+                        <option value="THORNTON">Thornton</option>
+                        <option value="THORNTON TWP">Thornton Township</option>
+                        <option value="TINLEY PARK">Tinley Park</option>
+                        <option value="UNIVERSITY PARK">University Park</option>
+                        <option value="UPTOWN">Uptown</option>
+                        <option value="WASHINGTON HEIGHTS">Washington Heights</option>
+                        <option value="WASHINGTON PARK">Washington Park</option>
+                        <option value="WEST ELSDON">West Elsdon</option>
+                        <option value="WEST ENGLEWOOD">West Englewood</option>
+                        <option value="WEST GARFIELD PARK">West Garfield Park</option>
+                        <option value="WEST LAWN">West Lawn</option>
+                        <option value="WEST PULLMAN">West Pullman</option>
+                        <option value="WEST RIDGE">West Ridge</option>
+                        <option value="WEST TOWN">West Town</option>
+                        <option value="WESTCHESTER">Westchester</option>
+                        <option value="WESTERN SPRINGS">Western Springs</option>
+                        <option value="WHEELING">Wheeling</option>
+                        <option value="WHEELING TWP">Wheeling Township</option>
+                        <option value="WILLOW SPRINGS">Willow Springs</option>
+                        <option value="WILMETTE">Wilmette</option>
+                        <option value="WINNETKA">Winnetka</option>
+                        <option value="WOODLAWN">Woodlawn</option>
+                        <option value="WOODRIDGE">Woodridge</option>
+                        <option value="WORTH">Worth</option>
+                        <option value="WORTH TWP">Worth Township</option>
+                    </select>
                 </div>
-                <div id="areaSearch" style="background-color:#c21d1d" class="column">
-                    <p>there will be a select bar here with all the zip codes in cook county</p>
+                <div id="zipSearch" style="background-color:#59C5D1" class="column">
+                    <p>Select the Cook County ZIP Code that you are interested in:</p>
+                    <select id="zipSelect">
+                        <option value="60004">60004</option>
+                        <option value="60005">60005</option>
+                        <option value="60007">60007</option>
+                        <option value="60008">60008</option>
+                        <option value="60010">60010</option>
+                        <option value="60015">60015</option>
+                        <option value="60016">60016</option>
+                        <option value="60018">60018</option>
+                        <option value="60022">60022</option>
+                        <option value="60025">60025</option>
+                        <option value="60026">60026</option>
+                        <option value="60029">60029</option>
+                        <option value="60043">60043</option>
+                        <option value="60053">60053</option>
+                        <option value="60056">60056</option>
+                        <option value="60062">60062</option>
+                        <option value="60067">60067</option>
+                        <option value="60068">60068</option>
+                        <option value="60070">60070</option>
+                        <option value="60074">60074</option>
+                        <option value="60076">60076</option>
+                        <option value="60077">60077</option>
+                        <option value="60089">60089</option>
+                        <option value="60090">60090</option>
+                        <option value="60091">60091</option>
+                        <option value="60093">60093</option>
+                        <option value="60103">60103</option>
+                        <option value="60104">60104</option>
+                        <option value="60106">60106</option>
+                        <option value="60107">60107</option>
+                        <option value="60120">60120</option>
+                        <option value="60130">60130</option>
+                        <option value="60131">60131</option>
+                        <option value="60133">60133</option>
+                        <option value="60141">60141</option>
+                        <option value="60153">60153</option>
+                        <option value="60154">60154</option>
+                        <option value="60155">60155</option>
+                        <option value="60160">60160</option>
+                        <option value="60161">60161</option>
+                        <option value="60162">60162</option>
+                        <option value="60163">60163</option>
+                        <option value="60164">60164</option>
+                        <option value="60165">60165</option>
+                        <option value="60169">60169</option>
+                        <option value="60171">60171</option>
+                        <option value="60172">60172</option>
+                        <option value="60173">60173</option>
+                        <option value="60176">60176</option>
+                        <option value="60192">60192</option>
+                        <option value="60193">60193</option>
+                        <option value="60194">60194</option>
+                        <option value="60195">60195</option>
+                        <option value="60201">60201</option>
+                        <option value="60202">60202</option>
+                        <option value="60203">60203</option>
+                        <option value="60208">60208</option>
+                        <option value="60301">60301</option>
+                        <option value="60302">60302</option>
+                        <option value="60304">60304</option>
+                        <option value="60305">60305</option>
+                        <option value="60402">60402</option>
+                        <option value="60406">60406</option>
+                        <option value="60409">60409</option>
+                        <option value="60411">60411</option>
+                        <option value="60415">60415</option>
+                        <option value="60418">60418</option>
+                        <option value="60419">60419</option>
+                        <option value="60422">60422</option>
+                        <option value="60425">60425</option>
+                        <option value="60426">60426</option>
+                        <option value="60428">60428</option>
+                        <option value="60429">60429</option>
+                        <option value="60430">60430</option>
+                        <option value="60438">60438</option>
+                        <option value="60439">60439</option>
+                        <option value="60443">60443</option>
+                        <option value="60445">60445</option>
+                        <option value="60452">60452</option>
+                        <option value="60453">60453</option>
+                        <option value="60455">60455</option>
+                        <option value="60456">60456</option>
+                        <option value="60457">60457</option>
+                        <option value="60458">60458</option>
+                        <option value="60459">60459</option>
+                        <option value="60461">60461</option>
+                        <option value="60462">60462</option>
+                        <option value="60463">60463</option>
+                        <option value="60464">60464</option>
+                        <option value="60465">60465</option>
+                        <option value="60466">60466</option>
+                        <option value="60467">60467</option>
+                        <option value="60469">60469</option>
+                        <option value="60471">60471</option>
+                        <option value="60472">60472</option>
+                        <option value="60473">60473</option>
+                        <option value="60475">60475</option>
+                        <option value="60476">60476</option>
+                        <option value="60477">60477</option>
+                        <option value="60478">60478</option>
+                        <option value="60480">60480</option>
+                        <option value="60482">60482</option>
+                        <option value="60487">60487</option>
+                        <option value="60501">60501</option>
+                        <option value="60513">60513</option>
+                        <option value="60521">60521</option>
+                        <option value="60525">60525</option>
+                        <option value="60526">60526</option>
+                        <option value="60527">60527</option>
+                        <option value="60534">60534</option>
+                        <option value="60546">60546</option>
+                        <option value="60558">60558</option>
+                        <option value="60601">60601</option>
+                        <option value="60602">60602</option>
+                        <option value="60603">60603</option>
+                        <option value="60604">60604</option>
+                        <option value="60605">60605</option>
+                        <option value="60606">60606</option>
+                        <option value="60607">60607</option>
+                        <option value="60608">60608</option>
+                        <option value="60609">60609</option>
+                        <option value="60610">60610</option>
+                        <option value="60611">60611</option>
+                        <option value="60612">60612</option>
+                        <option value="60613">60613</option>
+                        <option value="60614">60614</option>
+                        <option value="60615">60615</option>
+                        <option value="60616">60616</option>
+                        <option value="60617">60617</option>
+                        <option value="60618">60618</option>
+                        <option value="60619">60619</option>
+                        <option value="60620">60620</option>
+                        <option value="60621">60621</option>
+                        <option value="60622">60622</option>
+                        <option value="60623">60623</option>
+                        <option value="60624">60624</option>
+                        <option value="60625">60625</option>
+                        <option value="60626">60626</option>
+                        <option value="60628">60628</option>
+                        <option value="60629">60629</option>
+                        <option value="60630">60630</option>
+                        <option value="60631">60631</option>
+                        <option value="60632">60632</option>
+                        <option value="60633">60633</option>
+                        <option value="60634">60634</option>
+                        <option value="60636">60636</option>
+                        <option value="60637">60637</option>
+                        <option value="60638">60638</option>
+                        <option value="60639">60639</option>
+                        <option value="60640">60640</option>
+                        <option value="60641">60641</option>
+                        <option value="60642">60642</option>
+                        <option value="60643">60643</option>
+                        <option value="60644">60644</option>
+                        <option value="60645">60645</option>
+                        <option value="60646">60646</option>
+                        <option value="60647">60647</option>
+                        <option value="60649">60649</option>
+                        <option value="60651">60651</option>
+                        <option value="60652">60652</option>
+                        <option value="60653">60653</option>
+                        <option value="60654">60654</option>
+                        <option value="60655">60655</option>
+                        <option value="60656">60656</option>
+                        <option value="60657">60657</option>
+                        <option value="60659">60659</option>
+                        <option value="60660">60660</option>
+                        <option value="60661">60661</option>
+                        <option value="60706">60706</option>
+                        <option value="60707">60707</option>
+                        <option value="60712">60712</option>
+                        <option value="60714">60714</option>
+                        <option value="60803">60803</option>
+                        <option value="60804">60804</option>
+                        <option value="60805">60805</option>
+                        <option value="60827">60827</option>
+                    </select>
                 </div>
                 <div id="map">
                     <p>Map of Grantees</p>
                 </div>
             </div>
         </div>
-        <div id="questionsTab" class="tabcontent" style="display:none;">
+        <div id="questionsTab" class="tabContent" style="display:none;">
             <h3>This will be a place for FAQs and potentially contact info.</h3>
         </div>
         <script>
             function openTab(evt, tabName) {
                 var i, tabcontent, tablinks;
-                tabcontent = document.getElementsByClassName("tabcontent");
+                tabcontent = document.getElementsByClassName("tabContent");
                 for (i = 0; i < tabcontent.length; i++) {
                     tabcontent[i].style.display = "none";
                 }
@@ -107,5 +590,9 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             }).addTo(map);
         </script> 
+        <script>
+            $('#neighborhoodSelect').selectize();
+            $('#zipSelect').selectize();
+        </script>
     </body>
 </html>
