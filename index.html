@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"/>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-ajax/2.1.0/leaflet.ajax.min.js"></script>
+        <script src="https://amelmer.github.io/resource-demo/grantees.js"></script>
         <script type="importmap">
             {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
         </script>
@@ -615,14 +616,16 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             }).addTo(map);
 
-            function style(feature){
-                return {
-                    fillColor: "#FFDD55",
-                    radius: 2
-                };
+            const granteeStyle = {
+                color:"#FFDD55",
+                radius: 5
             }
 
-            var grantees = L.geojson(grantees, {style:style}).addTo(map);
+            new GeoJSON(grantees, {
+                pointToLayer(feature, latlng) {
+                    return new CircleMarker(latlng, granteeStyle);
+                }
+            }).addTo(map);
         </script> 
         <script>
             $('#neighborhoodSelect').selectize();
